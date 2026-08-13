@@ -252,8 +252,9 @@ async def drag_and_drop(request: DragDropRequestModel):
         HTTPException: If an unexpected error occurs while dragging and dropping the element, a 500
             Internal Server Error exception is raised.
     """
+    element = None
     try:
-        element: OmniElement = element_cache.get_cached_element(request.element_id)
+        element = element_cache.get_cached_element(request.element_id)
         await element.drag_and_drop(Vec2(request.xpos, request.ypos))
         msg = f"Element with ID {request.element_id} dragged and dropped to x:{request.xpos} y:{request.ypos}"
         logger.info(msg)
@@ -263,8 +264,9 @@ async def drag_and_drop(request: DragDropRequestModel):
         logger.error(msg)
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=msg)
     except Exception as e:
+        path = element.realpath if element is not None else "unknown"
         logger.error(
-            f"Drag Drop event not sent to Element with ID {request.element_id} at path {element.realpath}: {str(e)}"
+            f"Drag Drop event not sent to Element with ID {request.element_id} at path {path}: {str(e)}"
         )
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
