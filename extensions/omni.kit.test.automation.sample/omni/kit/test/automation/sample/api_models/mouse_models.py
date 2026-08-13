@@ -73,7 +73,7 @@ class DragDropRequestModel(BaseModel):
 
     Config:
 
-        json_json_schema_extra (Dict): Additional schema metadata for the request model.
+        json_schema_extra (Dict): Additional schema metadata for the request model.
     """
 
     element_id: str
@@ -83,7 +83,7 @@ class DragDropRequestModel(BaseModel):
     class Config:
         """Configuration for the request model"""
 
-        json_json_schema_extra = {
+        json_schema_extra = {
             "example": {
                 "element_id": "12345",
                 "xpos": 100,
@@ -106,7 +106,7 @@ class DragFromDropToRequestModel(BaseModel):
 
     Config:
 
-        json_json_schema_extra (Dict): Additional schema metadata for the request model.
+        json_schema_extra (Dict): Additional schema metadata for the request model.
     """
 
     x_in: float
@@ -117,7 +117,7 @@ class DragFromDropToRequestModel(BaseModel):
     class Config:
         """Configuration for the request model"""
 
-        json_json_schema_extra = {
+        json_schema_extra = {
             "example": {
                 "x_in": 100,
                 "y_in": 100,
