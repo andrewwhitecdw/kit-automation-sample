@@ -13,6 +13,7 @@ import logging
 from typing import Any, Dict, Union
 import base64
 
+import os
 import omni.kit.ui_test as ui_test
 from omni.kit.ui_test import WidgetRef, Vec2
 from omni.services.core import routers
@@ -43,6 +44,12 @@ def _encode_for_logging(text: str) -> str:
     if text.isalnum():
         return text
     return f"(encoded){base64.b64encode(text.encode('UTF-8')).decode('UTF-8')}"
+
+
+def _is_supported_screenshot_path(path: str) -> bool:
+    """Return True if *path* ends with a supported screenshot extension."""
+    # Support .jpeg and the common .jpg alias, along with .png.
+    return os.path.splitext(path)[1].lower() in (".png", ".jpeg", ".jpg")
 
 
 @router.post(
@@ -81,7 +88,7 @@ async def capture_viewport_screenshot(request: ViewportScreenshotRequest):
 
     viewport = get_active_viewport()
 
-    if "jpeg" in request.dir or "png" in request.dir:
+    if _is_supported_screenshot_path(request.dir):
         try:
             capture_viewport_to_file(viewport_api=viewport, file_path=request.dir)
             logger.info("Viewport screenshot captured successfully.")
