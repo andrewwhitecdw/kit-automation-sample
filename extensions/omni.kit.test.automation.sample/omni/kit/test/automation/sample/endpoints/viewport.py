@@ -472,7 +472,7 @@ async def viewport_resolution(res: str):
                 msg = f"Received incorrect resolution format: {res}"
                 logger.error(msg)
                 raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST, message=msg
+                    status_code=status.HTTP_400_BAD_REQUEST, detail=msg
                 )
         else:
             msg = f"Received incorrect resolution format: {res}"
