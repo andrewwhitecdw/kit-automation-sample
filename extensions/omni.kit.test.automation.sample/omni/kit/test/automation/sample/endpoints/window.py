@@ -197,6 +197,8 @@ async def close_window(window_name: str):
                 status_code=status.HTTP_404_NOT_FOUND, 
                 detail=f"{LOG_WINDOW_NOT_FOUND}: {window_name}"
             )
+    except HTTPException:
+        raise
     except Exception:
         logger.error("%s: %s", LOG_WINDOW_CLOSE_ERROR, _encode_for_logging(window_name))
         raise HTTPException(
