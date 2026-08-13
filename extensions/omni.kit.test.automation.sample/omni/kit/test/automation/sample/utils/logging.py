@@ -26,13 +26,14 @@ def logging_init(level):
 
     path = get_log_path()
     file_handler = logging.FileHandler(f"{path}", "a")
-    file_handler.setLevel(logging.INFO)
+    file_handler.setLevel(level)
     file_handler.name = "file_handler"
     console_handler = logging.StreamHandler(sys.stdout)
-    console_handler.setLevel(logging.INFO)
+    console_handler.setLevel(level)
     console_handler.name = "console_handler"
 
     logger = logging.getLogger("omni.kit.test.automation.sample")
+    logger.setLevel(level)
     logger.propagate = False
     
     
