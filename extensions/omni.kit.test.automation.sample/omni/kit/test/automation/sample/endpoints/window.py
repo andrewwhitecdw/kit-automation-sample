@@ -377,6 +377,8 @@ async def window_dimensions(window_name: str):
             msg = f'Failed to find visible window: "{window_name}"'
             logger.error("%s: %s", LOG_WINDOW_NOT_FOUND, _encode_for_logging(window_name))
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=msg)
+    except HTTPException:
+        raise
     except Exception:
         msg = f'Error occured while fetching dimensions of window: "{window_name}"'
         logger.error("%s: %s", LOG_WINDOW_DIMENSIONS, _encode_for_logging(window_name))
