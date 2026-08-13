@@ -384,7 +384,7 @@ class OmniElement(WidgetRef):
             try:
                 return self.as_bool
             except AttributeError:
-                message = f"The 'text' attribute is not found on the {self.get_type} at path {self.path}."
+                message = f"The 'selected' attribute is not found on the {self.get_type} at path {self.path}."
                 logger.warning(message)
                 return message
 
