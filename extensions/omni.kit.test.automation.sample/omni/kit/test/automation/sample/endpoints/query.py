@@ -82,7 +82,7 @@ async def find_element(request: FindElementRequest):
             )
             element = root_widget.find_all(request.locator)
         except KeyError:
-            logger.error(f"No root elements found with ID {request.root_widget_id}")
+            logger.error("No root elements found with ID %s", request.root_widget_id)
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=f"No root elements found with ID {request.root_widget_id}",
@@ -98,10 +98,10 @@ async def find_element(request: FindElementRequest):
         else:
             message = f"Element with locator '{request.locator}' found and cached with ID '{identifier}'"
 
-        logger.info(message)
+        logger.info("%s", message)
 
     else:
-        logger.error(f"No elements found with path {request.locator}")
+        logger.error("No elements found with path %s", request.locator)
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"No elements found with locator '{request.locator}'",
@@ -153,7 +153,7 @@ async def find_elements(request: FindElementsRequest):
             )
             element_list = root_widget.find_all(request.locator)
         except KeyError:
-            logger.error(f"No root elements found with ID {request.root_widget_id}")
+            logger.error("No root elements found with ID %s", request.root_widget_id)
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=f"No root elements found with ID {request.root_widget_id}",
@@ -167,7 +167,7 @@ async def find_elements(request: FindElementsRequest):
         exists_check = True
     else:
         exists_check = False
-    logger.warn(f"Caching check set to {exists_check}")
+    logger.warning("Caching check set to %s", exists_check)
     for element in element_list:
         identifier = element_cache.add_element(element, exists_check=exists_check)
 
@@ -176,7 +176,7 @@ async def find_elements(request: FindElementsRequest):
         else:
             message = f"Element with locator '{request.locator}' found and cached with ID '{identifier}'"
 
-        logger.info(message)
+        logger.info("%s", message)
 
         (
             response_list.append(
@@ -199,7 +199,7 @@ async def find_elements(request: FindElementsRequest):
         )
 
     if not element_list:
-        logger.error(f"No elements found with path {request.locator}")
+        logger.error("No elements found with path %s", request.locator)
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"No elements found with locator '{request.locator}'",
@@ -232,7 +232,7 @@ async def context_menu_tree():
         return menu_tree
     except Exception as e:
         message = str(e)
-        logger.error(message)
+        logger.error("%s", message)
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=message)
 
 
