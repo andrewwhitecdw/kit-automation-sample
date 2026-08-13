@@ -62,10 +62,10 @@ async def extension_list() -> Dict[str, Union[List, int]]:
         msg = f"Product Extensions: {len(ext_list)}, Registry Extensions: {len(ext_list_registry)}"
         logger.info(msg)
         return {
-            "extensions": ext_list,
+            "product_extensions": ext_list,
             "registry_extensions": ext_list_registry,
-            "product_extension_count": len(ext_list),
-            "registry_extension_count": len(ext_list_registry),
+            "product_extensions_count": len(ext_list),
+            "registry_extensions_count": len(ext_list_registry),
         }
     except Exception as e:
         msg = f"Failed to fetch extensions. Error: {str(e)}"
