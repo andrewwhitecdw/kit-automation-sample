@@ -124,14 +124,7 @@ async def window_position(identifier: str, x: float, y: float):
             element.widget.position_y = y
             logger.info("%s at %s: (%s,%s)", LOG_WINDOW_POSITION, element.realpath, x, y)
             return MessageResponse(message=f"Set window position as ({x},{y}) for window at {element.realpath}")
-            logger.info("%s at %s: (%s,%s)", LOG_WINDOW_POSITION, element.realpath, x, y)
-            return MessageResponse(message=f"Set window position as ({x},{y}) for window at {element.realpath}")
         else:
-            logger.error("%s: %s", LOG_ELEMENT_NOT_WINDOW, element.get_type)
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST, 
-                detail=f"{LOG_ELEMENT_NOT_WINDOW}: {element.get_type}"
-            )
             logger.error("%s: %s", LOG_ELEMENT_NOT_WINDOW, element.get_type)
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST, 
