@@ -91,16 +91,15 @@ class UsdHelper:
         """
         from pxr import UsdGeom
 
-        prim_path_escaped = html.escape(prim_path)
         stage = UsdHelper.get_stage()
-        prim = stage.GetPrimAtPath(prim_path_escaped)
+        prim = stage.GetPrimAtPath(prim_path)
         try:
             xform = UsdGeom.XformCommonAPI(prim).GetXformVectors(time)
             logger.info(LOG_XFORM_INFO, xform)
             return xform
         except RuntimeError:
-            logger.error("%s", LOG_PRIM_INVALID)
-            raise RuntimeError(f"Prim invalid/Prim does not exist at path '{prim_path_escaped}'")
+            logger.error(LOG_PRIM_INVALID, prim_path)
+            raise RuntimeError(f"Prim invalid/Prim does not exist at path '{prim_path}'")
 
     @staticmethod
     def set_xform(stage, prim_path: str, xform: tuple):
