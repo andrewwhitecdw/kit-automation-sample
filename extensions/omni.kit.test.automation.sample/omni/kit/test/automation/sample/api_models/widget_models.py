@@ -11,7 +11,7 @@
 
 from typing import Dict, List, Optional
 
-from pydantic import BaseModel, validator
+from pydantic import BaseModel, root_validator
 
 
 class ComboBoxInfo(BaseModel):
@@ -50,8 +50,8 @@ class ComboBoxRequest(BaseModel):
     index: Optional[int] = None
     name: Optional[str] = None
 
-    @validator("index", "name", allow_reuse=True)
-    def one_of_index_or_name_must_be_provided(cls, v, values):
-        if v is None and values.get("index") is None and values.get("name") is None:
+    @root_validator
+    def one_of_index_or_name_must_be_provided(cls, values):
+        if values.get("index") is None and values.get("name") is None:
             raise ValueError("Either index or name must be provided")
-        return v
+        return values
