@@ -167,19 +167,28 @@ async def create_folder(path: str):
         result = await omni.client.create_folder_async(path)
         encoded_path = _encode_path_for_logging(path)
         logger.info("%s: %s", LOG_CREATE_FOLDER_RESULT, result)
-        if result.name == "ERROR_ALREADY_EXISTS":
+        if result.name == "OK":
+            msg = f"Folder created at path: {path}"
+            logger.info("%s", LOG_FOLDER_CREATED)
+        elif result.name == "ERROR_ALREADY_EXISTS":
             msg = f"Folder already exists at path: {path}"
             logger.warning("%s", LOG_FOLDER_EXISTS)
         else:
-            logger.info("%s", LOG_FOLDER_CREATED)
-            msg = f"Folder created at path: {path}"
+            error_detail = f"{LOG_FOLDER_CREATE_ERROR}: {result.name}"
+            logger.error("%s", error_detail)
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=error_detail,
+            )
         return JSONResponse({"message": msg, "path": encoded_path})
 
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error("%s: %s", LOG_FOLDER_CREATE_ERROR, str(e))
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=LOG_FOLDER_CREATE_ERROR % str(e)
+            detail=f"{LOG_FOLDER_CREATE_ERROR}: {str(e)}"
         )
 
 
