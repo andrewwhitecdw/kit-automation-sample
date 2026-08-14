@@ -29,15 +29,15 @@ else:
     )
 
 
-click_data = {
+double_click_data = {
     "element_id": element_id,  # Received in response of find_element API
     "bring_to_front": False,   # Optional field, brings the widget to focus
 }
-mouse_response = requests.post(base_url + "click/", headers=headers, json=click_data)
+mouse_response = requests.post(base_url + "double_click/", headers=headers, json=double_click_data)
 
 if mouse_response.status_code == 201:
-    result = response.json()
-    print("Element was clicked.")
+    result = mouse_response.json()
+    print("Element was double clicked.")
 else:
-    print("Element was not clicked.")
+    print("Element was not double clicked.")
 ```
