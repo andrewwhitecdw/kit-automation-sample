@@ -38,7 +38,7 @@ keyboard_response = requests.post(
 )
 
 if keyboard_response.status_code == 201:
-    result = response.json()
+    result = keyboard_response.json()
     print("Successfully sent keys to the element.")
 else:
     print("Failure in sending keys to the element.")
